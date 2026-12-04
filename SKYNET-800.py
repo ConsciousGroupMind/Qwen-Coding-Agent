@@ -22109,8 +22109,8 @@ class FlowLayout(QtWidgets.QLayout):
         size = QtCore.QSize()
         for item in self._items:
             size = size.expandedTo(item.minimumSize())
-        m = self.getContentsMargins()
-        size += QtCore.QSize(m.left() + m.right(), m.top() + m.bottom())
+        left, top, right, bottom = self.getContentsMargins()
+        size += QtCore.QSize(left + right, top + bottom)
         return size
 
     def _do_layout(self, rect, testonly):
